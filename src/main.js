@@ -2,6 +2,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
 const GAME_SLUG = 'restore-zoo';
 const sdk = window.Legion?.SDK;
+console.log('Boxity SDK check:', window.Legion, sdk);
 if (sdk && !window.__restoreZooSdkStarted) {
   window.__restoreZooSdkStarted = true;
   sdk.init({ gameSlug: GAME_SLUG });
