@@ -138,7 +138,6 @@ document.querySelectorAll('.difficulty').forEach(button=>button.addEventListener
   lobby.classList.add('hidden');hud.classList.remove('hidden');playing=true;
   status.textContent='';updateJobCard(jobs[0]);
   renderer.domElement.requestPointerLock?.();
-  if(sdk?.game?.loadingEnd)sdk.game.loadingEnd();
   showToast(difficulty+' shift started. Welcome to the zoo!');
 }));
 document.querySelector('#back-button').addEventListener('click',()=>{
@@ -186,4 +185,5 @@ const clock=new THREE.Clock();
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 loading.classList.add('hidden');
 if(!sdk)status.textContent='Boxity SDK could not load yet. The local game can still be tested.';
+else if(sdk.game?.loadingEnd)sdk.game.loadingEnd();
 animate();
