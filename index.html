@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10251f">
+  <title>Zoo Restoration Simulator</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://sdk.bloxity.io/v1/legion-sdk.min.js"></script>
+</head>
+<body>
+  <main id="game">
+    <section id="lobby" class="screen">
+      <div class="brand">WILDLIFE PARKS AUTHORITY <span>RESTORATION DIVISION</span></div>
+      <div class="lobby-card">
+        <p class="eyebrow">A NEW BEGINNING</p>
+        <h1>Zoo Restoration<br><em>Simulator</em></h1>
+        <p class="intro">Bring an abandoned zoo back to life. Clean, repair and restore the park one area at a time.</p>
+        <h2>Choose your work shift</h2>
+        <div class="difficulty-grid">
+          <button class="difficulty" data-difficulty="Easy"><strong>Easy</strong><span>Relaxed restoration</span></button>
+          <button class="difficulty" data-difficulty="Medium"><strong>Medium</strong><span>More work to finish</span></button>
+          <button class="difficulty" data-difficulty="Hard"><strong>Hard</strong><span>A bigger cleanup challenge</span></button>
+        </div>
+        <p id="lobby-status" class="status">Select a difficulty to enter the zoo.</p>
+      </div>
+      <div class="lobby-footer">FIRST-PERSON RESTORATION EXPERIENCE</div>
+    </section>
+
+    <section id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-brand">RESTORATION CREW <span id="difficulty-label">EASY SHIFT</span></div>
+        <div class="progress-wrap"><span>AREA RESTORED</span><strong id="progress-label">0%</strong><div class="progress-track"><i id="progress-bar"></i></div></div>
+      </div>
+      <div id="task-card" class="task-card">
+        <span class="eyebrow">CURRENT JOB</span>
+        <strong id="task-title">Pressure wash the entrance</strong>
+        <p id="task-description">Move close to the marked area and follow the prompt.</p>
+      </div>
+      <div id="interaction" class="interaction hidden">[ E ] INTERACT</div>
+      <div class="crosshair"></div>
+      <div class="bottom-hint">WASD Move <b>•</b> Mouse Look <b>•</b> E Interact <b>•</b> Esc Release Cursor</div>
+      <button id="back-button" class="back-button">Return to lobby</button>
+    </section>
+    <div id="toast" class="toast hidden"></div>
+    <div id="loading" class="loading">Preparing the restoration site…</div>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
