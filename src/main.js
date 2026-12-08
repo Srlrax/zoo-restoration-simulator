@@ -2,10 +2,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
 const GAME_SLUG = 'restore-zoo';
 const sdk = window.Legion?.SDK;
-console.log('Boxity SDK check:', window.Legion, sdk);
-if (sdk && !window.__restoreZooSdkStarted) {
-  window.__restoreZooSdkStarted = true;
-  sdk.init({ gameSlug: GAME_SLUG });
+if (sdk) {
+  window.Legion.SDK.init({ gameSlug: 'restore-zoo' });
 }
 
 const loading = document.querySelector('#loading');
@@ -154,6 +152,7 @@ document.addEventListener('mousedown',e=>{if(e.button===0&&playing)washHeld=true
 document.addEventListener('mouseup',()=>washHeld=false);
 renderer.domElement.addEventListener('click',()=>{if(playing&&document.pointerLockElement!==renderer.domElement)renderer.domElement.requestPointerLock?.();});
 document.addEventListener('pointerlockchange',()=>{if(playing&&document.pointerLockElement!==renderer.domElement)washHeld=false;});
+let portalLoadingEnded = false;
 function animate(){
   requestAnimationFrame(animate);
   const dt=Math.min(clock.getDelta(),.05);
@@ -181,10 +180,13 @@ function animate(){
     jobMeshes.forEach((item,i)=>{item.beacon.rotation.z+=dt*.7;item.marker.position.y=.08+Math.sin(performance.now()*.002+i)*.025;});
   }
   renderer.render(scene,camera);
+  if (!portalLoadingEnded && window.Legion?.SDK?.game?.loadingEnd) {
+    portalLoadingEnded = true;
+    window.Legion.SDK.game.loadingEnd();
+  }
 }
 const clock=new THREE.Clock();
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 loading.classList.add('hidden');
-if(!sdk)status.textContent='Boxity SDK could not load yet. The local game can still be tested.';
-else if(sdk.game?.loadingEnd)sdk.game.loadingEnd();
+if(!sdk)status.textContent='Boxity SDK could not load. The local game can still be tested.';
 animate();
